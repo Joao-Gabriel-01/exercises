@@ -1,0 +1,72 @@
+classDiagram
+    class Pilha~T~ {
+        -No topo
+        +int Quantidade
+        +bool EstaVazia
+        +Empilhar(T item) void
+        +Desempilhar() T
+        +ConsultarTopo() T
+        +Esvaziar() void
+    }
+
+    class Veiculo {
+        +int Numero
+        +int Capacidade
+    }
+
+    class Garagem {
+        +string Nome
+        -Pilha~Veiculo~ veiculos
+        +int Quantidade
+        +bool EstaVazia
+        +int PotencialTransporte
+        +List~Veiculo~ Veiculos
+        +Estacionar(Veiculo veiculo) void
+        +Liberar() Veiculo
+        +Esvaziar() void
+    }
+
+    class Viagem {
+        +Veiculo Veiculo
+        +Garagem Origem
+        +Garagem Destino
+        +int Passageiros
+        +DateTime DataHora
+    }
+
+    class ResumoVeiculo {
+        +Veiculo Veiculo
+        +int Viagens
+        +int Passageiros
+    }
+
+    class Transportadora {
+        -List~Veiculo~ veiculos
+        -List~Garagem~ garagens
+        -List~Viagem~ viagens
+        +bool JornadaIniciada
+        +CadastrarVeiculo(int capacidade) Veiculo
+        +CadastrarGaragem(string nome) Garagem
+        +IniciarJornada() void
+        +EncerrarJornada() List~ResumoVeiculo~
+        +LiberarViagem(Garagem origem, Garagem destino) Viagem
+        +QuantidadeDeViagens(Garagem origem, Garagem destino) int
+        +ListarViagens(Garagem origem, Garagem destino) List~Viagem~
+        +PassageirosTransportados(Garagem origem, Garagem destino) int
+    }
+
+    class Program {
+        -Transportadora transportadora
+        -Main() void
+    }
+
+    Program --> Transportadora : usa
+    Transportadora "1" o-- "*" Veiculo : frota
+    Transportadora "1" o-- "*" Garagem : garagens
+    Transportadora "1" *-- "*" Viagem : viagens da jornada
+    Garagem "1" *-- "1" Pilha : veículos estacionados
+    Viagem "*" --> "1" Veiculo
+    Viagem "*" --> "1" Garagem : origem
+    Viagem "*" --> "1" Garagem : destino
+    ResumoVeiculo "*" --> "1" Veiculo
+    Transportadora ..> ResumoVeiculo : gera
