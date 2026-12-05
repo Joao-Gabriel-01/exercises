@@ -1,13 +1,8 @@
-﻿// Projeto 12 - Locação (Final)
-// Aluno: João Gabriel da Silva
-
 using System;
 using System.Collections.Generic;
 
 namespace Locacao
 {
-    // Contrato de locação: número sequencial, datas agendadas e tipos/quantidades.
-    // Ao ser liberado, os itens que saíram do estoque ficam numa PILHA.
     public class Contrato
     {
         public int Numero { get; private set; }
@@ -36,7 +31,6 @@ namespace Locacao
             Liberado = false;
         }
 
-        // Se o tipo já está no contrato, soma a quantidade em vez de repetir a linha.
         public void AdicionarItem(TipoEquipamento tipo, int quantidade)
         {
             foreach (ItemContrato ic in itens)
@@ -50,7 +44,7 @@ namespace Locacao
             itens.Add(new ItemContrato(tipo, quantidade));
         }
 
-        // Dias de locação entre a saída e o retorno agendados (mínimo de 1 diária).
+        
         public int Dias
         {
             get
@@ -77,7 +71,6 @@ namespace Locacao
             }
         }
 
-        // Valor devido: soma das diárias de todas as linhas x número de dias.
         public decimal ValorTotal
         {
             get
