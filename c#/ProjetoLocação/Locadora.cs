@@ -1,12 +1,8 @@
-﻿// Projeto 12 - Locação (Final)
-// Aluno: João Gabriel da Silva
-
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Text;
 
 namespace Locacao
 {
-    // Repositório e regras da empresa: tipos de equipamento, itens e contratos.
     public class Locadora
     {
         private List<TipoEquipamento> tipos = new List<TipoEquipamento>();
@@ -18,7 +14,6 @@ namespace Locacao
             get { return tipos; }
         }
 
-        // Número que o próximo contrato registrado vai receber (sequencial).
         public int ProximoNumero
         {
             get { return proximoContrato; }
@@ -36,7 +31,6 @@ namespace Locacao
             return null;
         }
 
-        // O patrimônio é único em toda a empresa, não só dentro do tipo.
         public Equipamento BuscarEquipamento(int patrimonio)
         {
             foreach (TipoEquipamento t in tipos)
@@ -74,7 +68,6 @@ namespace Locacao
             return true;
         }
 
-        // Contratos ainda não liberados (aguardando a retirada pelo cliente).
         public List<Contrato> ContratosPendentes()
         {
             List<Contrato> lista = new List<Contrato>();
@@ -88,7 +81,6 @@ namespace Locacao
             return lista;
         }
 
-        // Contratos cujos equipamentos já foram retirados e ainda não voltaram.
         public List<Contrato> ContratosLiberados()
         {
             List<Contrato> lista = new List<Contrato>();
@@ -108,8 +100,6 @@ namespace Locacao
             proximoContrato++;
         }
 
-        // Libera o contrato: só acontece se TODOS os tipos tiverem quantidade
-        // disponível. Os itens saem na ordem da fila de cada tipo.
         public bool Liberar(Contrato c, out string erro)
         {
             StringBuilder faltas = new StringBuilder();
@@ -127,7 +117,6 @@ namespace Locacao
                 return false;
             }
 
-            // Retira os itens do estoque, na ordem em que saem...
             List<Equipamento> saida = new List<Equipamento>();
             foreach (ItemContrato ic in c.Itens)
             {
@@ -137,8 +126,6 @@ namespace Locacao
                 }
             }
 
-            // ...e empilha de trás para frente: o primeiro que saiu fica no topo,
-            // então a devolução pergunta da avaria na mesma sequência da saída.
             for (int i = saida.Count - 1; i >= 0; i--)
             {
                 c.ItensLiberados.Push(saida[i]);
@@ -149,7 +136,6 @@ namespace Locacao
             return true;
         }
 
-        // Devolve o item do topo da pilha ao estoque do seu tipo.
         public Equipamento Devolver(Contrato c, bool avariado)
         {
             Equipamento e = c.ItensLiberados.Pop();
@@ -157,7 +143,6 @@ namespace Locacao
             return e;
         }
 
-        // Depois que tudo foi devolvido, o contrato sai dos controles da empresa.
         public void EncerrarContrato(Contrato c)
         {
             contratos.Remove(c);
