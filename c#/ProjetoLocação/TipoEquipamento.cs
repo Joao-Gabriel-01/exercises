@@ -32,7 +32,6 @@ namespace Locacao
             Descricao = descricao;
             ValorDiaria = valorDiaria;
         }
-
         public Equipamento CadastrarItem(int patrimonio, bool avariado)
         {
             Equipamento e = new Equipamento(patrimonio, avariado, this);
