@@ -1,0 +1,70 @@
+---
+title: Projeto Locação (Final) - Diagrama de Classes
+---
+classDiagram
+direction TB
+
+class Locadora {
+  -List~TipoEquipamento~ tipos
+  -List~Contrato~ contratos
+  -int proximoContrato
+  +int ProximoNumero
+  +CadastrarTipo(int codigo, string descricao, decimal valorDiaria) bool
+  +BuscarTipo(int codigo) TipoEquipamento
+  +BuscarEquipamento(int patrimonio) Equipamento
+  +BuscarContrato(int numero) Contrato
+  +AdicionarContrato(Contrato c)
+  +ContratosPendentes() List~Contrato~
+  +ContratosLiberados() List~Contrato~
+  +Liberar(Contrato c, out string erro) bool
+  +Devolver(Contrato c, bool avariado) Equipamento
+  +EncerrarContrato(Contrato c)
+}
+
+class TipoEquipamento {
+  +int Codigo
+  +string Descricao
+  +decimal ValorDiaria
+  -List~Equipamento~ itens
+  -Queue~Equipamento~ disponiveis
+  +int QuantidadeDisponivel
+  +CadastrarItem(int patrimonio, bool avariado) Equipamento
+  +Retirar() Equipamento
+  +Devolver(Equipamento e, bool avariado)
+  +Situacao(Equipamento e) string
+}
+
+class Equipamento {
+  +int Patrimonio
+  +bool Avariado
+  +TipoEquipamento Tipo
+}
+
+class Contrato {
+  +int Numero
+  +DateTime DataSaida
+  +DateTime DataRetorno
+  +bool Liberado
+  -List~ItemContrato~ itens
+  -Stack~Equipamento~ itensLiberados
+  +int Dias
+  +int TotalEquipamentos
+  +decimal ValorTotal
+  +AdicionarItem(TipoEquipamento tipo, int quantidade)
+}
+
+class ItemContrato {
+  +TipoEquipamento Tipo
+  +int Quantidade
+  +decimal ValorDiario
+}
+
+Locadora "1" *-- "*" TipoEquipamento : tipos
+Locadora "1" *-- "*" Contrato : contratos
+TipoEquipamento "1" *-- "*" Equipamento : itens
+Contrato "1" *-- "*" ItemContrato : itens
+ItemContrato "*" --> "1" TipoEquipamento
+Contrato "0..1" --> "*" Equipamento : itensLiberados
+
+note for TipoEquipamento "disponiveis é uma FILA: o item devolvido sem avaria entra no final (rodízio). Item avariado não entra na fila."
+note for Contrato "itensLiberados é uma PILHA: guarda os itens retirados do estoque e é esvaziada na devolução, perguntando da avaria na ordem de saída."
