@@ -1,10 +1,5 @@
-﻿// Projeto 12 - Locação (Final)
-// Aluno: João Gabriel da Silva
-
 namespace Locacao
 {
-    // Item físico do estoque (um computador, uma impressora, um datashow...).
-    // Cada item pertence a um tipo e é identificado pelo número de patrimônio.
     public class Equipamento
     {
         public int Patrimonio { get; private set; }
