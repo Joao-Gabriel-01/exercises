@@ -1,11 +1,5 @@
-﻿// Projeto 12 - Locação (Final)
+﻿// Projeto 12 - Locação
 // Aluno: João Gabriel da Silva
-//
-// Enunciado: empresa de locação de equipamentos com tipos (valor de diária),
-// itens com patrimônio e indicação de avaria, contratos de locação, liberação
-// dos itens em pilha e devolução com cobrança do valor devido.
-// Interface: Console Application.
-
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -95,7 +89,7 @@ namespace Locacao
             Console.WriteLine("Tipo cadastrado com sucesso.");
         }
 
-        // ---------- 2 ----------
+    
         static void ConsultarTipos()
         {
             Console.WriteLine("--- Tipos de equipamento ---");
@@ -138,7 +132,7 @@ namespace Locacao
             }
         }
 
-        // ---------- 3 ----------
+    
         static void CadastrarEquipamento()
         {
             Console.WriteLine("--- Cadastrar equipamento ---");
@@ -178,7 +172,7 @@ namespace Locacao
             }
         }
 
-        // ---------- 4 ----------
+    
         static void RegistrarContrato()
         {
             Console.WriteLine("--- Registrar contrato de locação ---");
@@ -239,7 +233,7 @@ namespace Locacao
                 + " (" + contrato.Dias + " dia(s))");
         }
 
-        // ---------- 5 ----------
+        
         static void ConsultarContratos()
         {
             Console.WriteLine("--- Contratos de locação (aguardando liberação) ---");
@@ -256,7 +250,7 @@ namespace Locacao
             }
         }
 
-        // ---------- 6 ----------
+       
         static void LiberarContrato()
         {
             Console.WriteLine("--- Liberar contrato de locação ---");
@@ -296,7 +290,7 @@ namespace Locacao
             }
         }
 
-        // ---------- 7 ----------
+       
         static void ConsultarLiberados()
         {
             Console.WriteLine("--- Contratos liberados ---");
@@ -318,7 +312,7 @@ namespace Locacao
             }
         }
 
-        // ---------- 8 ----------
+        
         static void DevolverEquipamentos()
         {
             Console.WriteLine("--- Devolver equipamentos ---");
@@ -364,7 +358,7 @@ namespace Locacao
             Console.WriteLine("Contrato encerrado e removido dos controles.");
         }
 
-        // ---------- apoio de tela ----------
+        
         static void ListarTiposResumo()
         {
             Console.WriteLine("Tipos disponíveis:");
@@ -402,7 +396,7 @@ namespace Locacao
             Console.WriteLine("    Valor previsto: R$ " + c.ValorTotal.ToString("N2"));
         }
 
-        // ---------- leitura de dados ----------
+       
         static string LerTexto(string mensagem)
         {
             while (true)
@@ -439,7 +433,7 @@ namespace Locacao
         {
             while (true)
             {
-                // aceita "12,50" ou "12.50"
+              
                 string s = LerTexto(mensagem).Replace(',', '.');
                 decimal d;
                 if (decimal.TryParse(s, NumberStyles.Number, CultureInfo.InvariantCulture, out d))
