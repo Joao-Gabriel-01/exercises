@@ -1,14 +1,7 @@
-﻿// Projeto 12 - Locação (Final)
-// Aluno: João Gabriel da Silva
-
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace Locacao
 {
-    // Tipo de equipamento: identificação, descrição e valor da diária.
-    // Guarda todos os itens cadastrados e a FILA DE DISPONIBILIDADE:
-    // quem sai do estoque é sempre o primeiro da fila, e quem volta
-    // entra no final dela (rodízio no uso dos itens do mesmo tipo).
     public class TipoEquipamento
     {
         public int Codigo { get; private set; }
@@ -40,8 +33,6 @@ namespace Locacao
             ValorDiaria = valorDiaria;
         }
 
-        // Cadastra um item neste tipo. Item avariado fica no cadastro,
-        // mas não entra na fila de disponibilidade (não pode ser locado).
         public Equipamento CadastrarItem(int patrimonio, bool avariado)
         {
             Equipamento e = new Equipamento(patrimonio, avariado, this);
@@ -53,14 +44,11 @@ namespace Locacao
             return e;
         }
 
-        // Retira o próximo item da fila (o que está há mais tempo parado).
         public Equipamento Retirar()
         {
             return disponiveis.Dequeue();
         }
 
-        // Devolução: sem avaria, volta para o FINAL da fila;
-        // com avaria, é marcado e fica fora de circulação.
         public void Devolver(Equipamento e, bool avariado)
         {
             if (avariado)
