@@ -1,5 +1,5 @@
 /*
- * Autor: João Gabriel da Silva
+ * alunos: João Gabriel da Silva e Gael Felix
  *
  * Enunciado:
  * Crie uma tela para cadastro de aluno de academia com os seguintes requisitos,
